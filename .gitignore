@@ -1,0 +1,8 @@
+results/
+report-html/
+Results.xml/
+*.log
+.env
+.env.*
+!.env.example
+*.jtl
