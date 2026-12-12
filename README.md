@@ -1,24 +1,11 @@
-# HTTPBin Performance Test Suite (JMeter + Docker Compose)
+# HTTPBin performance test assessment
 
-## Overview
-This suite tests the first 8 HTTPBin APIs:
-- /get, /post, /put, /delete, /patch
+JMeter XML plans and historical sample results for a performance testing assessment.
 
-## Setup
+## Safe execution
 
-### 1️⃣ Run via Docker Compose (Recommended)
-```bash
-docker-compose up
-```
-- Starts HTTPBin on http://localhost:8080
-- Runs JMeter performance tests
-- Generates HTML report in `report-html/index.html`
+The checked-in legacy plans include non-local endpoints and high thread counts. **Do not execute them against external services without authorization.** CI performs offline XML validation only; it does not send requests or certify performance.
 
-### 2️⃣ Run JMeter GUI (Optional)
-- Open `httpbin_test_plan.jmx` in JMeter GUI
-- Adjust Thread Group for user count & duration
-- Run test and view results
+Start an isolated HTTPBin service with `docker compose up -d` (loopback port 8080). Before running JMeter, create and review a loopback-only plan, check redirects, remove external samplers, use synthetic inputs and agree workload limits. Configure explicit error-rate and latency thresholds. See SECURITY.md.
 
-## Results & Reports
-- Raw results: `results/results.jtl`
-- HTML report: `report-html/index.html`
+Historical results are not evidence of a current passing build. Keep new reports and credentials out of Git.
