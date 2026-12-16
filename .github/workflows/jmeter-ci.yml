@@ -18,3 +18,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/validate_plans.py
+      - run: python -m unittest scripts.test_quality_gate
